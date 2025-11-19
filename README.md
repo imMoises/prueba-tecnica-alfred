@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Prueba técnica — SkyConnect Explorer
 
-## Getting Started
+Resumen rápido
+- Proyecto Next.js con Tailwind CSS que muestra listados y detalles de aeropuertos.
+- Incluye componentes reutilizables, mapa con Leaflet, manejo de zona horaria, y pruebas (Jest + React Testing Library).
+- Responsive y con animaciones/transiciones suaves.
 
-First, run the development server:
+Qué se implementó
+- UI y navegación:
+  - Header responsive con botón de búsqueda (icono en mobile) y panel desplegable.
+  - AirportCard responsive (listado).
+  - AirportDetails responsive (pestañas: General, Ubicación, Zona Horaria, Estadísticas).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Mapa:
+  - Componente `AirportMap` usando react-leaflet y OpenStreetMap.
+  - Fix de iconos de Leaflet compatible con Next.js y render client-only (dynamic imports).
+- Tiempo/fecha:
+  - Utilidad `formatAirportLocalDateTime(timezone)` que devuelve: `D/M/YYYY, H:MM:SS` usando IANA timezone.
+- Geocoding (opcional):
+  - Utilidad de reverse-geocoding con Nominatim (si la API no proporciona ciudad).
+- Tests:
+  - Pruebas unitarias con Jest + React Testing Library (ej. `AirportCard.test.tsx`).
+- Accesibilidad y UX:
+  - Animaciones y transiciones suaves centralizadas en `globals.css`.
+  - Soporte `prefers-reduced-motion`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Archivos clave
+- app/components/Header.tsx
+- app/components/AirportCard.tsx
+- app/components/AirportMap.tsx
+- app/components/AirportDetailsClient.tsx
+- app/utils/timeUtils.ts
+- app/utils/geoUtils.ts (reverse geocode Nominatim)
+- services/airports.ts (consumo API)
+- styles/globals.css (animaciones / transitions)
+- jest.setup.ts
+- jest.config.js
+- app/components/__tests__/AirportCard.test.tsx
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Dependencias principales
+- runtime: next, react, react-dom, tailwindcss
+- mapa: react-leaflet, leaflet
+- tests: jest, ts-jest, jest-environment-jsdom, @testing-library/react, @testing-library/jest-dom
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Instalación (desde la raíz del proyecto)
+1. Instalar dependencias:
+   npm install
 
-## Learn More
+2. Dependencias dev necesarias (si no están):
+   npm install --save-dev jest ts-jest jest-environment-jsdom @testing-library/react @testing-library/jest-dom 
 
-To learn more about Next.js, take a look at the following resources:
+3. Dependencias de mapa:
+   npm install react-leaflet leaflet
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Agregar las variables de entorno.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+Scripts útiles (package.json)
+- dev: npm run dev
+- build: npm run build
+- start: npm run start
+- test: npm test
+- test:watch: npx jest --watch
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Configuración de Jest (resumen)
+- preset: ts-jest
+- testEnvironment: jsdom (instalar paquete `jest-environment-jsdom`)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ejecutar tests
+- Ejecutar todos:
+  npm test
+- Ejecutar un test específico:
+  npx jest path/to/file.test.tsx
+
+

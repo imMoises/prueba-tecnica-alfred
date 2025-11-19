@@ -25,9 +25,18 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-svh`}
+        style={{
+          backgroundImage:
+            "linear-gradient(135deg, rgba(17,30,62,0.55) 0%, rgba(17,30,62,0.55) 0.01%, rgba(2,13,32,0.55) 100%), url('/background.svg')",
+          backgroundSize: "cover",
+          backgroundRepeat: "no-repeat",
+          backgroundPosition: "center",
+        }}
       >
-        {children}
+        <main className="relative z-10 md:max-w-[90%] w-full mx-auto px-6 py-4">
+          {children}
+        </main>
       </body>
     </html>
   );
